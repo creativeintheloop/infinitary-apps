@@ -116,8 +116,8 @@ import { X_KEPT, xAccountOf, xCredits } from "./xRow";
  * when nobody has used it for a while; a server nobody uses is a row, not
  * a process.
  *
- * A NAME=value word before the program is a key, but for PATH, which
- * stays on the line: it goes into Secrets as the server is added, or as an
+ * A NAME=value word before the program is a key, but for PATH and
+ * MCP_CALL_TIMEOUT, which stay on the line: it goes into Secrets as the server is added, or as an
  * earlier version's line moves, and the line keeps NAME={secret:REF}. Such
  * a program starts inside Secrets, through the broker this binding
  * registers. Putting a key on the line is the captain's consent to the
