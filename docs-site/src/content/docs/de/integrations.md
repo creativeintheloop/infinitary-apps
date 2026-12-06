@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "34af06403f7fce52"
+    "5cf141af55df4aa3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
@@ -199,9 +199,9 @@ Wenn die Verbindung nicht klappt, sagt das Formular, warum.
 Wenn der Server einen Schlüssel braucht, setz ihn selbst an den Anfang der Zeile **Führt aus**, zum Beispiel `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
 Infinitary verschiebt den Schlüssel in die [Geheimnisse](/de/secrets/), und die Zeile behält nur einen Verweis darauf.
 Der Server bekommt den Schlüssel bei jedem Start, ohne dich zu fragen.
-Damit ein langsamer Server länger als 60 Sekunden für die Antwort auf einen Aufruf brauchen darf, setz `MCP_CALL_TIMEOUT=300` (in Sekunden) ebenfalls an den Anfang der Zeile **Führt aus**; es bleibt in der Zeile und wird nicht in die Geheimnisse verschoben.
 Dein erster Offizier und deine Crew sehen ihn nie.
 Wenn du den Server entfernst, vergisst Infinitary seine Schlüssel.
+Damit ein langsamer Server länger als 60 Sekunden für die Antwort auf einen Aufruf brauchen darf, setz `MCP_CALL_TIMEOUT=300` (in Sekunden) ebenfalls an den Anfang der Zeile **Führt aus**; es bleibt in der Zeile und wird nicht in die Geheimnisse verschoben.
 
 Um den Befehl eines lokalen Servers zu ändern, öffne das Menü am Ende seiner Zeile, wähle **Befehl bearbeiten** und dann **Speichern**.
 Infinitary behält die gespeicherten Schlüssel, prüft die Aktionen des neuen Programms und widerruft frühere Freigaben erst, wenn das neue Programm antwortet.
