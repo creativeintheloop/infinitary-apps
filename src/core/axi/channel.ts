@@ -829,17 +829,18 @@ export class AxiChannel {
         message.op === "load.own")
         ? `${tool}:${message.command}`
         : tool;
+    // A copy, or an integration's call, may outlast the command's process: it
+    // is kept for the next command before the process is stopped, rather than
+    // lost with it. A later command's wait on that kept answer ends at the same
+    // bound, so it answers BUSY and leaves the answer kept instead of being
+    // stopped with its wait still pending.
+    const waitUntil =
+      tool === FILES_COMMAND || tool === INTEGRATIONS_COMMAND
+        ? Math.min(deadline ?? Number.POSITIVE_INFINITY, stopsAt - CAP_MARGIN_MS)
+        : deadline;
     const parked = grant.parked.get(parkedKey);
     if (parked) {
-      // Bounded as the first call is, so a command from a shell with no limit
-      // answers BUSY before the command process is stopped: a stopped command's
-      // wait would otherwise remove the kept answer when the call finishes.
-      const settled = await within(
-        parked.work,
-        tool === FILES_COMMAND || tool === INTEGRATIONS_COMMAND
-          ? Math.min(deadline ?? Number.POSITIVE_INFINITY, stopsAt - CAP_MARGIN_MS)
-          : deadline,
-      );
+      const settled = await within(parked.work, waitUntil);
       if (settled === TIMEOUT) return { kind: "busy", command: parked.command };
       if (grant.parked.get(parkedKey) === parked) grant.parked.delete(parkedKey);
       // A browser command refused only because the captain held the browser
@@ -875,6 +876,7 @@ export class AxiChannel {
                   ? this.stops(grant, message, command.cwd)
                   : tool === FEEDBACK_COMMAND
                     ? this.feedback(grant, message, command.cwd)
+<<<<<<< HEAD
                     : isAppToolCommand(tool)
                       ? this.appTool(grant, tool, message)
                       : this.operate(grant, message, command.cwd),
@@ -889,6 +891,10 @@ export class AxiChannel {
         ? Math.min(deadline ?? Number.POSITIVE_INFINITY, stopsAt - CAP_MARGIN_MS)
         : deadline,
     );
+=======
+                    : this.operate(grant, message, command.cwd);
+    const settled = await within(work, waitUntil);
+>>>>>>> a779ef91d8 (test(integrations): wait for the later command to arrive, and compute the kept-call bound once)
     if (settled === TIMEOUT) {
       grant.parked.set(parkedKey, { command: message.command, work });
       return { kind: "running", command: message.command };
