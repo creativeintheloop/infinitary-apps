@@ -849,7 +849,11 @@ export class AxiChannel {
           ? this.integrate(
               grant,
               message,
-              AbortSignal.timeout(Math.max(0, stopsAt - CAP_MARGIN_MS - Date.now())),
+              // A call may outlast the command's process (an MCP server's own call limit
+              // can be longer): it runs on and its answer is kept for the next command.
+              message.op === "integrations.call"
+                ? new AbortController().signal
+                : AbortSignal.timeout(Math.max(0, stopsAt - CAP_MARGIN_MS - Date.now())),
             )
           : tool === SECRETS_COMMAND
             ? this.secret(grant, message, command.cwd)
@@ -867,12 +871,13 @@ export class AxiChannel {
                       ? this.appTool(grant, tool, message)
                       : this.operate(grant, message, command.cwd),
     );
-    // A copy or bridged app-tool verb may outlast the command's process: park it
-    // before the 60-second process bound even on shells with no cap (such as
-    // Claude's) so a slow write never loses its answer while its effect lands.
+    // A copy, an integration's call or a bridged app-tool verb may outlast the
+    // command's process: park it before the 60-second process bound even on
+    // shells with no cap (such as Claude's) so a slow write never loses its
+    // answer while its effect lands.
     const settled = await within(
       work,
-      tool === FILES_COMMAND || isAppToolCommand(tool)
+      tool === FILES_COMMAND || tool === INTEGRATIONS_COMMAND || isAppToolCommand(tool)
         ? Math.min(deadline ?? Number.POSITIVE_INFINITY, stopsAt - CAP_MARGIN_MS)
         : deadline,
     );
