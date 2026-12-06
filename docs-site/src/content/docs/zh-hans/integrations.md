@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "85b4183bd4e027f3"
+    "34af06403f7fce52"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
@@ -199,6 +199,7 @@ Infinitary 会立即连接，并打开新的一行，显示服务器自己的操
 如果服务器需要密钥，请自己把它放在“**运行**”一行的开头，例如 `EXAMPLE_KEY=your-key npx -y @example/mcp-server`。
 Infinitary 会把密钥移到[机密](/zh-hans/secrets/)中，这一行只保留对它的引用。
 服务器每次启动时都会得到这个密钥，不会询问你。
+如果想让较慢的服务器用超过 60 秒来回应一次调用，也请把 `MCP_CALL_TIMEOUT=300`（单位为秒）放在“**运行**”一行的开头；它会留在这一行，不会被移入密钥。
 你的大副和船员永远看不到它。
 移除服务器会忘记它的密钥。
 

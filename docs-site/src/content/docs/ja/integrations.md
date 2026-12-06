@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "85b4183bd4e027f3"
+    "34af06403f7fce52"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
@@ -200,6 +200,7 @@ Infinitary はすぐに接続し、新しい行をサーバー自身の操作一
 サーバーにキーが必要な場合は、`EXAMPLE_KEY=your-key npx -y @example/mcp-server` のように、**実行** の行の先頭に自分でキーを入れます。
 Infinitary はキーを[シークレット](/ja/secrets/)に移し、行にはその参照だけが残ります。
 サーバーは起動するたびに、あなたに確認せずにキーを受け取ります。
+遅いサーバーが呼び出しに 60 秒より長くかけて答えられるようにするには、`MCP_CALL_TIMEOUT=300`（秒）も **実行** の行の先頭に入れます。これは行に残り、シークレットには移されません。
 一等航海士と乗組員がキーを目にすることはありません。
 サーバーを削除すると、そのキーも消去されます。
 

@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "85b4183bd4e027f3"
+    "34af06403f7fce52"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
@@ -199,6 +199,7 @@ Se não conseguir se conectar, o formulário diz por quê.
 Se o servidor precisar de uma chave, coloque-a você mesmo no começo da linha **Executa**, como `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
 O Infinitary move a chave para [Segredos](/pt-br/secrets/), e a linha guarda só uma referência a ela.
 O servidor recebe a chave toda vez que é iniciado, sem perguntar a você.
+Para que um servidor lento possa levar mais de 60 segundos para responder a uma chamada, coloque também `MCP_CALL_TIMEOUT=300` (em segundos) no começo da linha **Executa**; ele fica na linha e não é movido para os segredos.
 Seu imediato e sua tripulação nunca a veem.
 Remover o servidor esquece as chaves dele.
 
