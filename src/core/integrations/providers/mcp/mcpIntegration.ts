@@ -74,6 +74,7 @@ import { mcpProgramKeys, namedRefs } from "./mcpProgramKeys";
 import { addClient, exchangeForm, keptAppSignIn, ownAppOf } from "./ownApp";
 import { findProgram } from "./program";
 import {
+  callTimeoutMs,
   factsOf,
   type McpRuns,
   McpRunsError,
@@ -1504,10 +1505,10 @@ export function mcpIntegration(
       const link = linked();
       let result: CallToolResult;
       try {
-        result = (await link.client.callTool({
-          name: tool.tool,
-          arguments: input as Record<string, unknown>,
-        })) as CallToolResult;
+        result = (await link.client.callTool(
+          { name: tool.tool, arguments: input as Record<string, unknown> },
+          { timeout: callTimeoutMs(server.runs) },
+        )) as CallToolResult;
       } catch (error) {
         // A key the server refused, or one that could not be renewed, never reached the tool.
         const out = signedOutBy(id, error);
