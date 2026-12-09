@@ -3754,6 +3754,7 @@
 "secretsApprovalReason" = "Причина";
 "secretsApprovalReasonCrewmate" = "Причина от члена экипажа";
 "secretsApprovalRequest" = "Запрос";
+"secretsApprovalReturns" = "Возвращает";
 "secretsApprovalRuns" = "Запускает";
 "secretsApprovalSecret" = "Секрет";
 "secretsApprovalSecrets" = "Секреты";
