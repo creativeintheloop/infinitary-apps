@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "85b4183bd4e027f3"
+    "1b94fdc4bf3f419a"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
@@ -199,6 +199,7 @@ Nếu không kết nối được, biểu mẫu sẽ cho biết lý do.
 Nếu máy chủ cần một khóa, hãy tự đặt khóa ở đầu dòng **Chạy**, chẳng hạn `EXAMPLE_KEY=your-key npx -y @example/mcp-server`.
 Infinitary chuyển khóa vào [Bí mật](/vi/secrets/), và dòng lệnh chỉ giữ một tham chiếu đến nó.
 Máy chủ nhận khóa mỗi lần khởi chạy, mà không hỏi bạn.
+Để một máy chủ chậm chạy như một chương trình được phép mất hơn 60 giây để trả lời một lệnh gọi, hãy đặt thêm `MCP_CALL_TIMEOUT=300` (tính bằng giây) ở đầu dòng **Chạy**; nó nằm lại trên dòng và không được chuyển vào Bí mật.
 Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy nó.
 Gỡ bỏ máy chủ sẽ quên các khóa của nó.
 

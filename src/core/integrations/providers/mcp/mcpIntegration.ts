@@ -46,6 +46,7 @@ import {
 } from "../../binding";
 import { type HeldReason, serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
+import { callTimeoutMs } from "./callTimeout";
 import {
   followsLoopbackRule,
   guardedMcpFetch,
@@ -74,7 +75,6 @@ import { mcpProgramKeys, namedRefs } from "./mcpProgramKeys";
 import { addClient, exchangeForm, keptAppSignIn, ownAppOf } from "./ownApp";
 import { findProgram } from "./program";
 import {
-  callTimeoutMs,
   factsOf,
   type McpRuns,
   McpRunsError,

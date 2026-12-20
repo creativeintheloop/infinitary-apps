@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { callTimeoutMs, DEFAULT_CALL_TIMEOUT_MS, runsWithKeys } from "./runs";
+import { callTimeoutMs } from "./callTimeout";
+import { DEFAULT_CALL_TIMEOUT_MS, runsWithKeys } from "./runs";
 
 // A program server may set a call time limit above 60 seconds; a server without one keeps 60.
 describe("callTimeoutMs", () => {
