@@ -9,7 +9,7 @@ source:
   "#google-gmail-calendar-drive-docs-and-sheets":
     "aa0abbcc99135b0a"
   "#mcp-servers":
-    "1b94fdc4bf3f419a"
+    "9d6b0ea9476ebd48"
   "#several-accounts-of-one-service":
     "250c340851467e32"
   "#use-on":
